@@ -1,0 +1,337 @@
+{% extends "base.html" %}
+
+{% block title %}
+Interview Result
+{% endblock %}
+
+{% block content %}
+
+<div class="landing-card">
+
+    <!-- ================================= -->
+    <!-- HERO -->
+    <!-- ================================= -->
+
+    <div class="hero-score-card">
+
+        <div class="score-left">
+
+            <h1>🎤 Interview Report</h1>
+
+            <p class="text-muted">
+
+                {{ role }}
+
+            </p>
+
+            <p>
+
+                <strong>Interview Type:</strong>
+
+                {{ interview_type }}
+
+            </p>
+
+            <p>
+
+                <strong>Difficulty:</strong>
+
+                {{ difficulty }}
+
+            </p>
+
+            <p>
+
+                <strong>Questions:</strong>
+
+                {{ total_questions }}
+
+            </p>
+
+        </div>
+
+        <div class="score-right">
+
+            <div class="score-circle">
+
+                {{ score }}
+
+            </div>
+
+            <h3>Score</h3>
+
+            {% if source=="gemini" %}
+
+            <span class="badge bg-success">
+
+                🤖 Gemini AI
+
+            </span>
+
+            {% else %}
+
+            <span class="badge bg-warning text-dark">
+
+                🛡 Rule Based
+
+            </span>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <!-- ================================= -->
+    <!-- PERFORMANCE -->
+    <!-- ================================= -->
+
+    <div class="page-card">
+
+        <h2>
+
+            📊 Performance Level
+
+        </h2>
+
+        <br>
+
+        {% if score >= 85 %}
+
+        <span class="badge bg-success">
+
+            🌟 Excellent
+
+        </span>
+
+        {% elif score >= 70 %}
+
+        <span class="badge bg-primary">
+
+            👍 Good
+
+        </span>
+
+        {% elif score >= 50 %}
+
+        <span class="badge bg-warning text-dark">
+
+            📘 Average
+
+        </span>
+
+        {% else %}
+
+        <span class="badge bg-danger">
+
+            📚 Needs Improvement
+
+        </span>
+
+        {% endif %}
+
+        <br><br>
+
+        <h3>
+
+            {{ level }}
+
+        </h3>
+
+    </div>
+
+    <br>
+
+    <!-- ================================= -->
+    <!-- FEEDBACK -->
+    <!-- ================================= -->
+
+    <div class="page-card">
+
+        <h2>
+
+            💬 Overall Feedback
+
+        </h2>
+
+        <br>
+
+        <p>
+
+            {{ feedback }}
+
+        </p>
+
+    </div>
+
+    <br>
+
+    <!-- ================================= -->
+    <!-- STRENGTHS -->
+    <!-- ================================= -->
+
+    <div class="feedback-card success">
+
+        <h2>
+
+            ✅ Strengths
+
+        </h2>
+
+        <br>
+
+        {% if strengths %}
+
+            {% for item in strengths %}
+
+                <div class="feedback-item">
+
+                    ✔ {{ item }}
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="feedback-item">
+
+                Good effort! Keep practicing consistently.
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <br>
+
+    <!-- ================================= -->
+    <!-- IMPROVEMENTS -->
+    <!-- ================================= -->
+
+    <div class="feedback-card warning">
+
+        <h2>
+
+            💡 Areas to Improve
+
+        </h2>
+
+        <br>
+
+        {% if weaknesses %}
+
+            {% for item in weaknesses %}
+
+                <div class="feedback-item">
+
+                    {{ item }}
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="feedback-item">
+
+                Excellent! No major weaknesses detected.
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <br>
+
+    <!-- ================================= -->
+    <!-- SUMMARY -->
+    <!-- ================================= -->
+
+    <div class="page-card">
+
+        <h2>
+
+            📋 Interview Summary
+
+        </h2>
+
+        <br>
+
+        <p>
+
+            You completed a
+
+            <strong>{{ difficulty }}</strong>
+
+            <strong>{{ interview_type }}</strong>
+
+            interview for the role of
+
+            <strong>{{ role }}</strong>.
+
+        </p>
+
+        <br>
+
+        <p>
+
+            Final Interview Score:
+
+            <strong>{{ score }}</strong>
+
+        </p>
+
+        <br>
+
+        <p>
+
+            Keep improving your technical knowledge,
+            communication skills and confidence by
+            practicing interviews regularly.
+
+        </p>
+
+    </div>
+
+    <br>
+
+    <!-- ================================= -->
+    <!-- BUTTONS -->
+    <!-- ================================= -->
+
+    <div class="button-group">
+
+        <a
+
+            href="{{ url_for('interview') }}"
+
+            class="start-btn"
+
+        >
+
+            🎤 Practice Another Interview
+
+        </a>
+
+        <a
+
+            href="{{ url_for('dashboard') }}"
+
+            class="secondary-btn"
+
+        >
+
+            🏠 Back to Dashboard
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

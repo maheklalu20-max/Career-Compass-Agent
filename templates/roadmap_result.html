@@ -1,0 +1,267 @@
+{% extends "base.html" %}
+
+{% block title %}
+Roadmap Result
+{% endblock %}
+
+{% block content %}
+
+<div class="landing-card">
+
+    <!-- Hero -->
+
+    <div class="hero-score-card">
+
+        <div class="score-left">
+
+            <h1>🗺 AI Learning Roadmap</h1>
+
+            <p class="text-muted">
+
+                {{ role }}
+
+            </p>
+
+            {% if source=="gemini" %}
+
+            <span class="badge bg-success">
+
+                🤖 Powered by Gemini
+
+            </span>
+
+            {% else %}
+
+            <span class="badge bg-warning text-dark">
+
+                🛡 Rule Based
+
+            </span>
+
+            {% endif %}
+
+        </div>
+
+        <div class="score-right">
+
+            <div class="score-circle">
+
+                {{ duration }}
+
+            </div>
+
+            <h3>Days</h3>
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <!-- Roadmap -->
+
+    <div class="page-card">
+
+        <h2>
+
+            📅 Learning Plan
+
+        </h2>
+
+        {% for week in roadmap %}
+
+        <div class="feedback-card success">
+
+            <h3>
+
+                {% if week.week %}
+
+                    Week {{ week.week }}
+
+                {% elif week.month %}
+
+                    Month {{ week.month }}
+
+                {% endif %}
+
+            </h3>
+
+            <strong>
+
+                {{ week.theme }}
+
+            </strong>
+
+            <br><br>
+
+            <ul>
+
+            {% for task in week.plan %}
+
+                <li>
+
+                    {{ task }}
+
+                </li>
+
+            {% endfor %}
+
+            </ul>
+
+        </div>
+
+        <br>
+
+        {% endfor %}
+
+    </div>
+
+    <br>
+
+    <!-- Courses -->
+
+    <div class="page-card">
+
+        <h2>
+
+            📚 Recommended Courses
+
+        </h2>
+
+        <ul>
+
+        {% for course in courses %}
+
+<div class="feedback-card success">
+
+    <h4>📚 {{ course.name }}</h4>
+
+    <p>{{ course.reason }}</p>
+
+</div>
+
+<br>
+
+{% endfor %}
+
+        </ul>
+
+    </div>
+
+    <br>
+
+    <!-- Projects -->
+
+    <div class="page-card">
+
+        <h2>
+
+            🛠 Recommended Projects
+
+        </h2>
+
+        <ul>
+
+ {% for project in projects %}
+
+<div class="feedback-card success">
+
+    <h4>🛠 {{ project.name }}</h4>
+
+    <p>
+
+        {{ project.description }}
+
+    </p>
+
+    <strong>
+
+        Skills Used
+
+    </strong>
+
+    <ul>
+
+    {% for skill in project.skills_applied %}
+
+        <li>{{ skill }}</li>
+
+    {% endfor %}
+
+    </ul>
+
+</div>
+
+<br>
+
+{% endfor %}
+
+        </ul>
+
+    </div>
+
+    <br>
+
+    <!-- Milestones -->
+
+    <div class="page-card">
+
+        <h2>
+
+            🎯 Milestones
+
+        </h2>
+
+        <ul>
+
+        {% for item in milestones %}
+
+            <li>{{ item }}</li>
+
+        {% endfor %}
+
+        </ul>
+
+    </div>
+
+    <br>
+
+    <!-- Motivation -->
+
+    <div class="page-card">
+
+        <h2>
+
+            💡 AI Motivation
+
+        </h2>
+
+        <p>
+
+            {{ motivation }}
+
+        </p>
+
+    </div>
+
+    <br>
+
+    <div class="button-group">
+
+        <a
+
+            href="{{ url_for('roadmap') }}"
+
+            class="start-btn"
+
+        >
+
+            Generate Another Roadmap
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

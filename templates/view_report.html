@@ -1,0 +1,453 @@
+{% extends "base.html" %}
+
+{% block title %}
+View Report
+{% endblock %}
+
+{% block content %}
+
+<div class="welcome-card report-detail">
+
+    <h1>{{ report.type }}</h1>
+
+    <p
+        style="
+            color:#666;
+            font-size:18px;
+            margin-top:10px;
+        "
+    >
+
+        Detailed Report
+
+    </p>
+
+    <p
+        style="
+            color:#888;
+            margin-top:10px;
+        "
+    >
+
+        📅 Generated on
+
+        <strong>{{ report.created_at }}</strong>
+
+    </p>
+
+    <hr style="margin:35px 0;">
+
+    {% if report.type=="Resume Analysis" %}
+
+    <div class="page-card">
+
+        <h2>Resume Score</h2>
+
+        <h1
+            style="
+                color:#28a745;
+                font-size:60px;
+            "
+        >
+
+            {{ report.score }}/100
+
+        </h1>
+
+        <div class="info-box">
+
+            <h2>✅ Strengths</h2>
+
+            <ul>
+
+            {% for item in report.strengths %}
+
+                <li>{{ item }}</li>
+
+            {% endfor %}
+
+            </ul>
+
+        </div>
+
+        <div class="info-box">
+
+            <h2>❌ Areas to Improve</h2>
+
+            <ul>
+
+            {% for item in report.weaknesses %}
+
+                <li>{{ item }}</li>
+
+            {% endfor %}
+
+            </ul>
+
+        </div>
+
+    </div>
+
+  {% elif report.type=="Skill Gap Analysis" %}
+
+<div class="page-card">
+
+    <h2>🎯 Target Role</h2>
+    <h1>{{ report.role }}</h1>
+
+    <div class="info-box">
+
+        <h2>✅ Skills You Already Have</h2>
+
+        {% if report.already_have %}
+
+        <div class="skill-tags">
+
+            {% for skill in report.already_have %}
+
+            <span class="skill-tag">
+
+                {{ skill }}
+
+            </span>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <p>No matching skills found.</p>
+
+        {% endif %}
+
+    </div>
+
+    <div class="info-box">
+
+        <h2>❌ Missing Skills</h2>
+
+        {% if report.missing_skills %}
+
+        <div class="skill-tags">
+
+            {% for skill in report.missing_skills %}
+
+            <span class="skill-tag missing">
+
+                {{ skill }}
+
+            </span>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <p>No missing skills 🎉</p>
+
+        {% endif %}
+
+    </div>
+
+    {% if report.high_priority %}
+
+    <div class="info-box">
+
+        <h2>🔥 High Priority</h2>
+
+        <div class="skill-tags">
+
+            {% for skill in report.high_priority %}
+
+            <span class="priority-tag">
+
+                {{ skill }}
+
+            </span>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+    <div class="info-box">
+
+        <h2>📈 Overall Match</h2>
+
+       <h2 style="color:#28a745;font-size:48px;">
+
+    {{ report.overall_match }}%
+
+</h2>
+
+    </div>
+
+    <div class="info-box">
+
+        <h2>⏳ Estimated Learning Time</h2>
+
+        <h3>
+
+{{ report.learning_time }}
+
+</h3>
+
+    </div>
+
+    <div class="info-box">
+
+        <h2>💡 Career Advice</h2>
+
+   <blockquote>
+
+{{ report.career_advice }}
+
+</blockquote>
+
+    </div>
+
+</div>
+
+   {% elif report.type=="Roadmap" %}
+
+<div class="page-card">
+
+    <h2>{{ report.role }}</h2>
+
+    <h3>
+
+        Total Weeks :
+        {{ report.weeks if report.weeks else report.roadmap|length }}
+
+    </h3>
+
+    <!-- Weekly Roadmap -->
+
+    <div class="info-box">
+
+        <h2>📅 Weekly Learning Plan</h2>
+
+        {% for week in report.roadmap %}
+
+        <div class="week-card">
+
+            <h3>
+
+                Week {{ week.week }}
+
+            </h3>
+
+            <h4>
+
+                {{ week.theme }}
+
+            </h4>
+
+            <ul>
+
+                {% for task in week.plan %}
+
+                <li>
+
+                    {{ task }}
+
+                </li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- Courses -->
+
+ {% if report.courses %}
+
+<div class="info-box">
+
+    <h2>📚 Recommended Courses</h2>
+
+    {% for course in report.courses %}
+
+    <div class="course-card">
+
+        <h3>{{ course.name }}</h3>
+
+        <p>{{ course.reason }}</p>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endif %}
+
+    <!-- Projects -->
+
+    {% if report.projects %}
+
+    <div class="info-box">
+
+        <h2>💻 Projects</h2>
+
+        {% for project in report.projects %}
+
+        <div class="project-card">
+
+            <h4>
+
+                {{ project.name }}
+
+            </h4>
+
+            <p>
+
+                {{ project.description }}
+
+            </p>
+
+            {% if project.skills_applied %}
+
+            <strong>Skills:</strong>
+
+            <div class="skill-tags">
+
+{% for skill in project.skills_applied %}
+
+<span class="skill-tag">
+
+{{ skill }}
+
+</span>
+
+{% endfor %}
+
+</div>
+
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% endif %}
+
+    <!-- Milestones -->
+{% if report.milestones %}
+
+<div class="info-box">
+
+    <h2>🏆 Milestones</h2>
+
+    <ul>
+
+    {% for milestone in report.milestones %}
+
+        <li>{{ milestone }}</li>
+
+    {% endfor %}
+
+    </ul>
+
+</div>
+
+{% endif %}
+
+    <!-- Motivation -->
+
+    {% if report.motivation %}
+
+    <div class="info-box">
+
+        <h2>💡 Motivation</h2>
+
+        <p>
+
+            {{ report.motivation }}
+
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+{% elif report.type=="Interview Evaluation" %}
+    <div class="page-card">
+
+        <h2>{{ report.role }}</h2>
+
+        <h1
+            style="
+                font-size:60px;
+                color:#28a745;
+            "
+        >
+
+            {{ report.score }}/10
+
+        </h1>
+
+        <div class="progress">
+
+            <div
+                class="progress-fill"
+                style="width:{{ report.score*10 }}%;"
+            ></div>
+
+        </div>
+
+        <h3>
+
+            Level :
+
+            <span style="color:#ff6b6b;">
+
+                {{ report.level }}
+
+            </span>
+
+        </h3>
+
+        <div class="info-box">
+
+            <h2>Feedback</h2>
+
+            <p>
+
+                {{ report.feedback }}
+
+            </p>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+    <br>
+
+    <a
+        href="{{ url_for('reports') }}"
+        class="start-btn"
+    >
+
+        ← Back to Saved Reports
+
+    </a>
+
+</div>
+
+{% endblock %}

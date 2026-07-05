@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}
+Skill Gap Analyzer
+{% endblock %}
+
+{% block content %}
+
+<div class="page-card">
+
+    <h1>Skill Gap Analyzer</h1>
+
+    <form action="/skill-gap" method="POST">
+
+        <label>Select Target Role</label>
+
+        <select name="target_role">
+
+            <option>Backend Developer</option>
+
+            <option>Frontend Developer</option>
+
+            <option>Full Stack Developer</option>
+
+            <option>Data Analyst</option>
+
+        </select>
+
+        <button type="submit" class="start-btn">
+            Analyze Skill Gap
+        </button>
+
+    </form>
+
+</div>
+
+
+{% endblock %}

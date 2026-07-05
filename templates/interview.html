@@ -1,0 +1,372 @@
+{% extends "base.html" %}
+
+{% block title %}
+Interview Coach
+{% endblock %}
+
+{% block content %}
+
+<div class="landing-card">
+
+    <h1>🎤 AI Interview Coach</h1>
+
+    <p class="text-muted">
+
+        Practice interviews generated from your Resume,
+        Skill Gap Analysis and Target Role.
+
+    </p>
+
+    {% if error %}
+
+    <div class="alert alert-danger">
+
+        {{ error }}
+
+    </div>
+
+    {% endif %}
+
+    {% if not show_questions %}
+
+    <!-- ================================= -->
+    <!-- INTERVIEW SETTINGS -->
+    <!-- ================================= -->
+
+    <form method="POST">
+
+        <input
+            type="hidden"
+            name="action"
+            value="start"
+        >
+
+        <div class="page-card">
+
+            <h3>
+
+                📌 Interview will be personalized using
+
+            </h3>
+
+            <p>✅ Resume Analysis</p>
+
+            <p>✅ Skill Gap Analysis</p>
+
+            <p>✅ Learning Roadmap</p>
+
+        </div>
+
+        <br>
+
+        <div class="page-card">
+
+            <label>
+
+                <strong>Target Role</strong>
+
+            </label>
+
+            <br><br>
+
+            <select
+                name="role"
+                class="form-control"
+            >
+
+                <option>Backend Developer</option>
+
+                <option>Frontend Developer</option>
+
+                <option>Full Stack Developer</option>
+
+                <option>Python Developer</option>
+
+                <option>Django Developer</option>
+
+                <option>Software Engineer</option>
+
+                <option>Data Analyst</option>
+
+            </select>
+
+        </div>
+
+        <br>
+
+        <div class="page-card">
+
+            <label>
+
+                <strong>Interview Type</strong>
+
+            </label>
+
+            <br><br>
+
+            <label>
+
+                <input
+                    type="radio"
+                    name="interview_type"
+                    value="Technical"
+                    checked
+                >
+
+                Technical
+
+            </label>
+
+            <br>
+
+            <label>
+
+                <input
+                    type="radio"
+                    name="interview_type"
+                    value="HR"
+                >
+
+                HR
+
+            </label>
+
+            <br>
+
+            <label>
+
+                <input
+                    type="radio"
+                    name="interview_type"
+                    value="Mixed"
+                >
+
+                Mixed
+
+            </label>
+
+        </div>
+
+        <br>
+
+        <div class="page-card">
+
+            <label>
+
+                <strong>Difficulty</strong>
+
+            </label>
+
+            <br><br>
+
+            <label>
+
+                <input
+                    type="radio"
+                    name="difficulty"
+                    value="Beginner"
+                    checked
+                >
+
+                Beginner
+
+            </label>
+
+            <br>
+
+            <label>
+
+                <input
+                    type="radio"
+                    name="difficulty"
+                    value="Intermediate"
+                >
+
+                Intermediate
+
+            </label>
+
+            <br>
+
+            <label>
+
+                <input
+                    type="radio"
+                    name="difficulty"
+                    value="Advanced"
+                >
+
+                Advanced
+
+            </label>
+
+        </div>
+
+        <br>
+
+        <div class="page-card">
+
+            <label>
+
+                <strong>Number of Questions</strong>
+
+            </label>
+
+            <br><br>
+
+            <label>
+
+                <input
+                    type="radio"
+                    name="questions"
+                    value="5"
+                    checked
+                >
+
+                5 Questions
+
+            </label>
+
+            <br>
+
+            <label>
+
+                <input
+                    type="radio"
+                    name="questions"
+                    value="10"
+                >
+
+                10 Questions
+
+            </label>
+
+        </div>
+
+        <br>
+
+        <button
+            class="start-btn"
+            type="submit"
+        >
+
+            🚀 Start Interview
+
+        </button>
+
+    </form>
+
+    {% endif %}
+
+    <!-- ================================= -->
+    <!-- QUESTIONS -->
+    <!-- ================================= -->
+
+    {% if show_questions %}
+
+    <form method="POST">
+
+        <input
+            type="hidden"
+            name="action"
+            value="evaluate"
+        >
+
+        <input
+            type="hidden"
+            name="role"
+            value="{{ role }}"
+        >
+
+        <input
+            type="hidden"
+            name="difficulty"
+            value="{{ difficulty }}"
+        >
+
+        <input
+            type="hidden"
+            name="interview_type"
+            value="{{ interview_type }}"
+        >
+
+        {% for q in questions %}
+
+        <div class="feedback-card success">
+
+            <h3>
+
+                Question {{ loop.index }}
+
+            </h3>
+
+            <p>
+
+                {{ q.question }}
+
+            </p>
+
+            <input
+                type="hidden"
+                name="question"
+                value="{{ q.question }}"
+            >
+
+            <textarea
+
+                class="form-control"
+
+                rows="5"
+
+                name="answers"
+
+                placeholder="Write your answer..."
+
+                required
+
+            ></textarea>
+
+        </div>
+
+        <br>
+
+        {% endfor %}
+
+        <div class="page-card">
+
+            <label>
+
+                <input
+                    type="checkbox"
+                    name="use_ai"
+                    value="yes"
+                >
+
+                🤖 Get AI Expert Feedback
+                (Uses one Gemini request)
+
+            </label>
+
+        </div>
+
+        <br>
+
+        <button
+
+            class="start-btn"
+
+            type="submit"
+
+        >
+
+            Submit Interview
+
+        </button>
+
+    </form>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

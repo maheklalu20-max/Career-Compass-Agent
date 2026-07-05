@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+
+{% block title %}
+Skill Gap Analysis
+{% endblock %}
+
+{% block content %}
+
+<div class="landing-card">
+
+    <div class="hero-score-card">
+
+        <div class="score-left">
+
+            <h1>🎯 Skill Gap Analysis</h1>
+
+            <p class="text-muted">
+                AI Career Skill Assessment
+            </p>
+
+            <h3>{{ role }}</h3>
+
+            {% if source == "gemini" %}
+
+                <span class="badge bg-success">
+                    🤖 Powered by Gemini AI
+                </span>
+
+            {% else %}
+
+                <span class="badge bg-warning text-dark">
+                    🛡 Rule Based Analysis
+                </span>
+
+            {% endif %}
+
+        </div>
+
+        <div class="score-right">
+
+            <div class="score-circle">
+
+                {{ overall_match }}%
+
+            </div>
+
+            <h3>Overall Match</h3>
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <div class="analysis-grid">
+
+        <div class="feedback-card success">
+
+            <h3>✅ Skills You Already Have</h3>
+
+            {% if already_have %}
+
+                {% for skill in already_have %}
+
+                    <div class="feedback-item">
+
+                        ✔ {{ skill }}
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="feedback-item">
+
+                    No matching skills found.
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        <div class="feedback-card warning">
+
+            <h3>❌ Missing Skills</h3>
+
+            {% if missing %}
+
+                {% for skill in missing %}
+
+                    <div class="feedback-item">
+
+                        {{ skill }}
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="feedback-item">
+
+                    No missing skills.
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <div class="analysis-grid">
+
+        <div class="page-card">
+
+            <h3>🔥 High Priority</h3>
+
+            {% for skill in high_priority %}
+                <p>{{ skill }}</p>
+            {% endfor %}
+
+        </div>
+
+        <div class="page-card">
+
+            <h3>📘 Medium Priority</h3>
+
+            {% for skill in medium_priority %}
+                <p>{{ skill }}</p>
+            {% endfor %}
+
+        </div>
+
+        <div class="page-card">
+
+            <h3>📚 Low Priority</h3>
+
+            {% for skill in low_priority %}
+                <p>{{ skill }}</p>
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <div class="page-card">
+
+        <h2>⏱ Estimated Learning Time</h2>
+
+        <p>{{ learning_time }}</p>
+
+    </div>
+
+    <br>
+
+    <div class="page-card">
+
+        <h2>💬 AI Career Advice</h2>
+
+        <p>{{ career_advice }}</p>
+
+    </div>
+
+    <br>
+
+    <div class="button-group">
+
+        <a href="{{ url_for('skill_gap') }}" class="start-btn">
+
+            Analyze Another Role
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

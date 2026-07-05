@@ -1,0 +1,219 @@
+{% extends "landing_base.html" %}
+
+{% block title %}
+Career Compass AI
+{% endblock %}
+
+{% block content %}
+
+<div class="landing-container">
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-icon">
+            🚀
+        </div>
+
+        <h1>
+
+            Career Compass AI
+
+        </h1>
+
+        <h2>
+
+            Navigate Your Tech Career with Confidence
+
+        </h2>
+
+        <p>
+
+            Analyze resumes, identify missing skills, generate personalized
+            learning roadmaps, practice technical interviews, and track
+            your career journey — all in one intelligent platform.
+
+        </p>
+
+        {% if profile_exists %}
+
+        <a
+            href="{{ url_for('dashboard') }}"
+            class="hero-btn"
+        >
+
+            📊 Continue to Dashboard
+
+        </a>
+
+        {% else %}
+
+        <a
+            href="{{ url_for('onboarding') }}"
+            class="hero-btn"
+        >
+
+            🚀 Start My Career Journey
+
+        </a>
+
+        {% endif %}
+
+    </section>
+
+    <!-- FEATURES -->
+
+    <section class="features">
+
+        <div class="feature-card">
+
+            <div class="feature-icon">📄</div>
+
+            <h3>Resume Analysis</h3>
+
+            <p>
+                ATS score with AI feedback.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <div class="feature-icon">📊</div>
+
+            <h3>Skill Gap</h3>
+
+            <p>
+                Discover missing technical skills.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <div class="feature-icon">🗺️</div>
+
+            <h3>Roadmap</h3>
+
+            <p>
+                Personalized weekly learning plans.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <div class="feature-icon">🎤</div>
+
+            <h3>Interview Coach</h3>
+
+            <p>
+                Practice interviews with AI scoring.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <div class="feature-icon">📁</div>
+
+            <h3>Reports</h3>
+
+            <p>
+                View and manage previous analyses.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <div class="feature-icon">⚡</div>
+
+            <h3>7 Career Roles</h3>
+
+            <p>
+                Backend, Frontend, Full Stack & more.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- HOW IT WORKS -->
+
+    <section class="journey">
+
+        <h2>
+
+            How It Works
+
+        </h2>
+
+        <div class="journey-grid">
+
+            <div class="step">
+
+                <div class="step-circle">1</div>
+
+                <h4>Create Profile</h4>
+
+            </div>
+
+            <div class="step-arrow">→</div>
+
+            <div class="step">
+
+                <div class="step-circle">2</div>
+
+                <h4>Upload Resume</h4>
+
+            </div>
+
+            <div class="step-arrow">→</div>
+
+            <div class="step">
+
+                <div class="step-circle">3</div>
+
+                <h4>Analyze Skills</h4>
+
+            </div>
+
+            <div class="step-arrow">→</div>
+
+            <div class="step">
+
+                <div class="step-circle">4</div>
+
+                <h4>Generate Roadmap</h4>
+
+            </div>
+
+            <div class="step-arrow">→</div>
+
+            <div class="step">
+
+                <div class="step-circle">5</div>
+
+                <h4>Interview Practice</h4>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer class="landing-footer">
+
+        Built with Flask • Python • HTML • CSS
+
+        <br><br>
+
+        © 2026 Career Compass AI
+
+    </footer>
+
+</div>
+
+{% endblock %}

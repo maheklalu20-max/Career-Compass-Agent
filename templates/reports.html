@@ -1,0 +1,253 @@
+{% extends "base.html" %}
+
+{% block title %}
+Saved Reports
+{% endblock %}
+
+{% block content %}
+
+<div class="welcome-card">
+
+    <!-- Header -->
+
+    <div class="reports-header">
+
+        <h1>📂 Saved Reports</h1>
+
+        <p>
+            View all AI generated reports from Career Compass.
+        </p>
+
+    </div>
+
+    <!-- Stats -->
+
+    <div class="reports-stats">
+
+        <div class="stat-card">
+
+            <h2>{{ reports|length }}</h2>
+
+            <p>Total Reports</p>
+
+        </div>
+
+    </div>
+
+    {% if reports %}
+
+    <div class="reports-grid">
+
+        {% for report in reports %}
+
+        {% if report.type=="Resume Analysis" %}
+            {% set color="#6C63FF" %}
+            {% set icon="📄" %}
+
+        {% elif report.type=="Skill Gap Analysis" %}
+            {% set color="#ff4d6d" %}
+            {% set icon="🧠" %}
+
+        {% elif report.type=="Roadmap" %}
+            {% set color="#20c997" %}
+            {% set icon="🗺" %}
+
+        {% elif report.type=="Interview Evaluation" %}
+            {% set color="#f59e0b" %}
+            {% set icon="🎤" %}
+
+        {% else %}
+            {% set color="#64748b" %}
+            {% set icon="📁" %}
+        {% endif %}
+
+        <div class="report-card" style="border-left:6px solid {{ color }};">
+
+            <!-- Card Top -->
+
+            <div class="report-top">
+
+                <div class="report-icon">
+
+                    {{ icon }}
+
+                </div>
+
+                <h2 class="report-title">
+
+                    {{ report.type }}
+
+                </h2>
+
+            </div>
+
+            <!-- Card Body -->
+
+            <div class="report-body">
+
+                {% if report.type=="Resume Analysis" %}
+
+                    <div class="report-field">
+
+                        <span>Resume Score</span>
+
+                        <strong>{{ report.score }}/100</strong>
+
+                    </div>
+
+                {% elif report.type=="Skill Gap Analysis" %}
+
+                    <div class="report-field">
+
+                        <span>Target Role</span>
+
+                        <strong>{{ report.role }}</strong>
+
+                    </div>
+
+                    <div class="report-field">
+
+                        <span>Skills Found</span>
+
+                        <strong>{{ report.present|length }}</strong>
+
+                    </div>
+
+                    <div class="report-field">
+
+                        <span>Missing Skills</span>
+
+                        <strong>{{ report.missing|length }}</strong>
+
+                    </div>
+
+                {% elif report.type=="Roadmap" %}
+
+                    <div class="report-field">
+
+                        <span>Target Role</span>
+
+                        <strong>{{ report.role }}</strong>
+
+                    </div>
+
+                    <div class="report-field">
+
+                        <span>Total Weeks</span>
+
+                        <strong>{{ report.weeks }}</strong>
+
+                    </div>
+
+                {% elif report.type=="Interview Evaluation" %}
+
+                    <div class="report-field">
+
+                        <span>Role</span>
+
+                        <strong>{{ report.role }}</strong>
+
+                    </div>
+
+                    <div class="report-field">
+
+                        <span>Score</span>
+
+                        <strong>{{ report.score }}/100</strong>
+
+                    </div>
+
+                    <div class="report-field">
+
+                        <span>Level</span>
+
+                        <strong>{{ report.level }}</strong>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+            <!-- Footer -->
+
+            <div class="report-footer">
+
+                <hr>
+
+                <p class="report-date">
+
+                    📅 {{ report.created_at }}
+
+                </p>
+
+                <div class="report-buttons">
+
+                    <a
+                        href="{{ url_for('view_report', report_id=report.id) }}"
+                        class="start-btn">
+
+                        👁 View
+
+                    </a>
+
+                    <a
+                        href="{{ url_for('delete_report', report_id=report.id) }}"
+                        class="delete-btn">
+
+                        🗑 Delete
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-card">
+
+        <div class="empty-icon">
+
+            📂
+
+        </div>
+
+        <h2>No Reports Yet</h2>
+
+        <p>
+
+            Generate Resume Analysis, Skill Gap Analysis,
+            Roadmap or Interview Evaluation to see reports here.
+
+        </p>
+
+        <div class="empty-actions">
+
+            <a href="{{ url_for('resume') }}" class="start-btn">
+
+                Resume Analyzer
+
+            </a>
+
+            <a href="{{ url_for('skill_gap') }}" class="start-btn">
+
+                Skill Gap Analyzer
+
+            </a>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

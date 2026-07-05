@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="landing-card">
+
+    <h1>
+        Welcome back, {{ profile.name }} 👋
+    </h1>
+
+    <p>
+        Here's your Career Compass progress.
+    </p>
+
+    <br>
+
+    <!-- Profile Summary -->
+
+    <div class="dashboard-grid">
+
+        <div class="dashboard-card">
+
+            <h3>🎯 Target Career</h3>
+
+            <h2>{{ profile.role }}</h2>
+
+        </div>
+
+        <div class="dashboard-card">
+
+            <h3>📚 Experience</h3>
+
+            <h2>{{ profile.experience }}</h2>
+
+        </div>
+
+        <div class="dashboard-card">
+
+            <h3>⏰ Weekly Goal</h3>
+
+            <h2>{{ profile.study_hours }}</h2>
+
+        </div>
+
+    </div>
+
+    <br><br>
+
+    <!-- Progress -->
+
+    <div class="journey-card">
+
+    <h2>Career Journey</h2>
+
+    <p>Complete every step to become job ready.</p>
+
+    <div class="progress mt-4" style="height:16px;border-radius:20px;">
+
+        <div
+            class="progress-bar bg-success"
+            style="width: {{ progress }}%;"
+        >
+            {{ progress }}%
+        </div>
+
+    </div>
+
+    <div style="margin-top:30px;">
+
+        <p>
+
+            {% if journey.resume %}
+
+                ✅ Resume Uploaded
+
+            {% else %}
+
+                ⬜ Resume Upload
+
+            {% endif %}
+
+        </p>
+
+        <p>
+
+            {% if journey.skill_gap %}
+
+                ✅ Skill Gap Analysis
+
+            {% else %}
+
+                ⬜ Skill Gap Analysis
+
+            {% endif %}
+
+        </p>
+
+        <p>
+
+            {% if journey.roadmap %}
+
+                ✅ Roadmap Generated
+
+            {% else %}
+
+                ⬜ Generate Roadmap
+
+            {% endif %}
+
+        </p>
+
+        <p>
+
+            {% if journey.interview %}
+
+                ✅ Interview Completed
+
+            {% else %}
+
+                ⬜ Practice Interview
+
+            {% endif %}
+
+        </p>
+
+    </div>
+
+</div>
+
+    <!-- Quick Actions -->
+
+    
+
+   
+
+{% endblock %}

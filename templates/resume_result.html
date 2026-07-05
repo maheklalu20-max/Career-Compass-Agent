@@ -1,0 +1,337 @@
+{% extends "base.html" %}
+
+{% block title %}
+Resume Analysis
+{% endblock %}
+
+{% block content %}
+
+<div class="landing-card">
+
+    <!-- ================= HERO ================= -->
+
+    <div class="hero-score-card">
+
+        <div class="score-left">
+
+            <h1>📄 Resume Analysis Agent</h1>
+
+            <p class="text-muted">
+                AI-powered ATS Resume Report
+            </p>
+
+            {% if created_at %}
+            <p class="generated">
+                📅 Generated on {{ created_at }}
+            </p>
+            {% endif %}
+
+        </div>
+
+        <div class="score-right">
+
+            <div class="score-circle">
+
+                {{ score }}
+
+            </div>
+
+            <h3>ATS Score</h3>
+{% if source=="gemini" %}
+
+<div class="source-badge gemini">
+
+🤖 Powered by Gemini
+
+</div>
+
+{% else %}
+
+<div class="source-badge rule">
+
+🛡 Rule Based Analysis
+
+</div>
+
+{% endif %}
+            {% if score >= 90 %}
+
+                <span class="badge bg-success">
+                    Excellent Resume
+                </span>
+
+            {% elif score >= 75 %}
+
+                <span class="badge bg-primary">
+                    Good Resume
+                </span>
+
+            {% else %}
+
+                <span class="badge bg-danger">
+                    Needs Improvement
+                </span>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- ================= RESUME PREVIEW ================= -->
+
+    <div class="resume-preview-card">
+
+        <h2>📄 Resume Preview</h2>
+
+        <textarea readonly>
+
+{{ resume_text }}
+
+        </textarea>
+
+    </div>
+
+    <!-- ================= STATS ================= -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+
+            <h5>💪 Strengths</h5>
+
+            <h2>{{ strengths|length }}</h2>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h5>💡 Improvements</h5>
+
+            <h2>{{ weaknesses|length }}</h2>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h5>⭐ ATS Score</h5>
+
+            <h2>{{ score }}/100</h2>
+
+        </div>
+
+    </div>
+
+    <!-- ================= ANALYSIS ================= -->
+
+    <div class="analysis-grid">
+
+        <!-- Strengths -->
+
+        <div class="feedback-card success">
+
+            <h3>✅ Strengths</h3>
+
+            {% if strengths %}
+
+                {% for item in strengths %}
+
+                <div class="feedback-item">
+
+                    ✔ {{ item }}
+
+                </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="feedback-item">
+
+                    No strengths detected.
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        <!-- Improvements -->
+
+        <div class="feedback-card warning">
+
+            <h3>💡 Recommendations</h3>
+
+            {% if weaknesses %}
+
+                {% for item in weaknesses %}
+
+                <div class="feedback-item">
+
+                  ⭐ {{ item }}
+
+                </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="feedback-item">
+
+                    Excellent! No improvements needed.
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- ================= ATS CHECKLIST ================= -->
+
+    <div class="page-card">
+
+        <h2>✅ ATS Checklist</h2>
+
+        <div class="analysis-grid">
+
+            <div>
+
+                <p>✔ Contact Information</p>
+
+                <p>✔ Education</p>
+
+                <p>✔ Technical Skills</p>
+
+                <p>✔ Projects</p>
+
+            </div>
+
+            <div>
+
+                <p>✔ Experience</p>
+
+                <p>✔ GitHub Profile</p>
+
+                <p>✔ LinkedIn Profile</p>
+
+                <p>✔ Certifications</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+<!-- ================= AI CAREER COACH ================= -->
+
+<div class="ai-card">
+
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;">
+
+        <h2 class="ai-title">
+            🤖 AI Career Coach
+        </h2>
+
+        {% if source=="gemini" %}
+
+        <span class="source-badge gemini">
+
+            Powered by Gemini AI
+
+        </span>
+
+        {% else %}
+
+        <span class="source-badge rule">
+
+            Rule Based Analysis
+
+        </span>
+
+        {% endif %}
+
+    </div>
+
+    <div class="ai-grid">
+
+        <div class="info-box">
+
+            <h5>Career Level</h5>
+
+            <h3>{{ career_level }}</h3>
+
+        </div>
+
+        <div class="info-box">
+
+            <h5>Primary Domain</h5>
+
+            <h3>{{ primary_domain }}</h3>
+
+        </div>
+
+        <div class="info-box">
+
+            <h5>Main Language</h5>
+
+            <h3>{{ main_language }}</h3>
+
+        </div>
+
+        <div class="info-box">
+
+            <h5>Framework</h5>
+
+            <h3>{{ framework }}</h3>
+
+        </div>
+
+        <div class="info-box">
+
+            <h5>Database</h5>
+
+            <h3>{{ database }}</h3>
+
+        </div>
+
+    </div>
+
+    <div class="ai-summary">
+
+        <h3>🧠 Career Summary</h3>
+
+        <p>
+
+            {{ career_summary }}
+
+        </p>
+
+    </div>
+
+</div>
+
+    <!-- ================= BUTTONS ================= -->
+
+    <div class="button-group">
+
+        <a
+            href="{{ url_for('resume') }}"
+            class="start-btn"
+        >
+            Analyze Another Resume
+        </a>
+
+        <a
+            href="{{ url_for('reports') }}"
+            class="secondary-btn"
+        >
+            Saved Reports
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

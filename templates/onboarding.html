@@ -1,0 +1,123 @@
+{% extends "landing_base.html" %}
+
+{% block title %}
+Career Setup
+{% endblock %}
+
+{% block content %}
+
+<div class="landing-card">
+
+    <div class="onboarding-header">
+
+        <div class="onboarding-icon">
+            🚀
+        </div>
+
+        <h1>
+            Let's Build Your Career Journey
+        </h1>
+
+        <p>
+            Tell us a little about yourself so Career Compass can personalize your learning path.
+        </p>
+
+    </div>
+
+    <form method="POST" action="{{ url_for('onboarding') }}" class="onboarding-form">
+
+        <!-- Name -->
+
+        <div class="form-group">
+
+            <label>Your Name</label>
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Enter your name"
+                required
+            >
+
+        </div>
+
+        <!-- Career -->
+
+        <div class="form-group">
+
+            <label>Target Career</label>
+
+            <select name="role" required>
+
+                <option value="">Choose your career</option>
+
+                <option>Backend Developer</option>
+
+                <option>Frontend Developer</option>
+
+                <option>Full Stack Developer</option>
+
+                <option>Django Developer</option>
+
+                <option>Python Developer</option>
+
+                <option>Software Engineer</option>
+
+                <option>Data Analyst</option>
+
+                <option>AI/ML Engineer</option>
+
+            </select>
+
+        </div>
+
+        <!-- Experience -->
+
+        <div class="form-group">
+
+            <label>Experience Level</label>
+
+            <select name="experience">
+
+                <option>Student</option>
+
+                <option>Fresher</option>
+
+                <option>Professional</option>
+
+            </select>
+
+        </div>
+
+        <!-- Study Hours -->
+
+        <div class="form-group">
+
+            <label>Weekly Study Goal</label>
+
+            <select name="study_hours">
+
+                <option>5 Hours</option>
+
+                <option>10 Hours</option>
+
+                <option>15 Hours</option>
+
+                <option>20+ Hours</option>
+
+            </select>
+
+        </div>
+
+        <button
+            class="start-btn"
+            type="submit"
+        >
+            Continue →
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}
